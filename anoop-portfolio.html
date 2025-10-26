@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anoop Kumar - Blockchain Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #0a0a0a;
+            color: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        .luxury-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at top, #1a1a1a, #0a0a0a),
+                        radial-gradient(ellipse at bottom, #2d1810, #0a0a0a);
+            z-index: -1;
+        }
+
+        .luxury-bg::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(218, 165, 32, 0.1), transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 215, 0, 0.08), transparent 50%);
+            animation: shimmer 8s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(218, 165, 32, 0.15), transparent);
+            border-radius: 50%;
+            animation: luxuryPulse 6s infinite;
+            z-index: 0;
+        }
+
+        @keyframes luxuryPulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.3); opacity: 0.6; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #d4af37 0%, #f4e4c1 50%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .hero h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: #c9b037;
+            margin-bottom: 25px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            color: #d4d4d4;
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 0;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d4af37 0%, #f4e4c1 50%, #d4af37 100%);
+            color: #0a0a0a;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: #f4e4c1;
+            color: #f4e4c1;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 100px 20px;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 60px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #d4af37;
+            letter-spacing: 2px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+
+        /* Experience Cards */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.9) 0%, rgba(20, 20, 20, 0.9) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 0;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: linear-gradient(180deg, #d4af37, #f4e4c1);
+            transition: height 0.4s ease;
+        }
+
+        .timeline-item:hover::before {
+            height: 100%;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(15px);
+            border-color: #d4af37;
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .timeline-item h3 {
+            font-family: 'Playfair Display', serif;
+            color: #d4af37;
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .timeline-item .company {
+            font-family: 'Cormorant Garamond', serif;
+            color: #c9b037;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .timeline-item .date {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .timeline-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .timeline-item ul li {
+            padding-left: 30px;
+            margin-bottom: 12px;
+            position: relative;
+            line-height: 1.7;
+            color: #d4d4d4;
+        }
+
+        .timeline-item ul li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: #d4af37;
+            font-size: 0.8rem;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-category {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.8) 0%, rgba(20, 20, 20, 0.8) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 0;
+            padding: 35px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #d4af37, #f4e4c1);
+            transition: width 0.4s ease;
+        }
+
+        .skill-category:hover::before {
+            width: 100%;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-10px);
+            border-color: #d4af37;
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.25);
+        }
+
+        .skill-category h3 {
+            font-family: 'Playfair Display', serif;
+            color: #d4af37;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.1);
+            padding: 10px 18px;
+            border-radius: 0;
+            margin: 5px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #f4e4c1;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: #d4af37;
+            transform: scale(1.05);
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.9) 0%, rgba(20, 20, 20, 0.9) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 0;
+            padding: 35px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #d4af37, #f4e4c1, #d4af37);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.25);
+            border-color: #d4af37;
+        }
+
+        .project-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #d4af37;
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .project-tech {
+            color: #c9b037;
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+            font-style: italic;
+        }
+
+        .project-card p {
+            line-height: 1.7;
+            margin-bottom: 10px;
+            color: #d4d4d4;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #d4d4d4;
+            text-decoration: none;
+            padding: 18px 30px;
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.8) 0%, rgba(20, 20, 20, 0.8) 100%);
+            border-radius: 0;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s ease;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .contact-link:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: #d4af37;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+            color: #f4e4c1;
+        }
+
+        /* Education Section */
+        .education {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .education-card {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.9) 0%, rgba(20, 20, 20, 0.9) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 0;
+            padding: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .education-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #d4af37;
+            font-size: 1.7rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .education-card .degree {
+            font-family: 'Cormorant Garamond', serif;
+            color: #c9b037;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .education-card .cgpa {
+            color: #d4d4d4;
+            font-size: 1rem;
+        }
+
+        /* Certifications */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .cert-item {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.8) 0%, rgba(20, 20, 20, 0.8) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 0;
+            padding: 25px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+            color: #d4d4d4;
+        }
+
+        .cert-item:hover {
+            border-color: #d4af37;
+            transform: scale(1.03);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);
+        }
+
+        .cert-item strong {
+            color: #d4af37;
+        }
+
+        /* Awards */
+        .award-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(244, 228, 193, 0.1) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 0;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            border: 2px solid rgba(212, 175, 55, 0.4);
+        }
+
+        .award-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #d4af37;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero h2 {
+                font-size: 1.3rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .projects-grid,
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div class="luxury-bg"></div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Anoop Kumar</h1>
+            <h2>Blockchain · Cybersecurity · Machine Learning</h2>
+            <p>Crafting Decentralized Solutions & Secure Systems</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">View Projects</a>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            <div class="education">
+                <div class="education-card">
+                    <h3>Linagays Lalita Devi Institute of Management and Science</h3>
+                    <p class="degree">Bachelor of Computer Application - 2nd Year</p>
+                    <p class="cgpa">CGPA: 8.6 | October 2023 - Present</p>
+                    <p style="color: #888; margin-top: 10px;">South Delhi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title">Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>MERN Stack Developer</h3>
+                    <p class="company">Main Flow Services and Technologies Pvt. Ltd.</p>
+                    <p class="date">April 2025 – July 2025 | Remote</p>
+                    <ul>
+                        <li>Developed responsive and dynamic web applications using React.js for front-end</li>
+                        <li>Built RESTful APIs with Node.js and Express.js for back-end services</li>
+                        <li>Integrated MongoDB for database operations, performing CRUD functionality</li>
+                        <li>Implemented user authentication and authorization using JWT and bcrypt</li>
+                        <li>Deployed full-stack applications to cloud platforms (Render/Netlify/Vercel)</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Jr. Accountant</h3>
+                    <p class="company">Richhen Enterprise</p>
+                    <p class="date">Feb 2024 – April 2025 | Gwal Pahari, Gurgaon, Haryana</p>
+                    <ul>
+                        <li>Managed day-to-day accounting operations including journal entries and invoicing</li>
+                        <li>Assisted in preparing financial statements, balance sheets, and P&L reports</li>
+                        <li>Monitored accounts payable/receivable and ensured timely payments</li>
+                        <li>Utilized MS Excel and Tally ERP for data entry and analysis</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Quality Inspector</h3>
+                    <p class="company">East West Automation and Technologies Pvt. Ltd.</p>
+                    <p class="date">March 2023 – October 2023 | Bahadurgarh, Haryana</p>
+                    <ul>
+                        <li>Inspected and tested products to ensure quality standards</li>
+                        <li>Identified defects and ensured compliance with specifications</li>
+                        <li>Maintained reports and assisted in process improvements</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Programming Languages</h3>
+                    <div>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Solidity</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Shell</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Frameworks & Libraries</h3>
+                    <div>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Flask</span>
+                        <span class="skill-tag">NumPy</span>
+                        <span class="skill-tag">Pandas</span>
+                        <span class="skill-tag">Matplotlib</span>
+                        <span class="skill-tag">Seaborn</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Tools & Platforms</h3>
+                    <div>
+                        <span class="skill-tag">GitHub</span>
+                        <span class="skill-tag">VS Code</span>
+                        <span class="skill-tag">CCNA</span>
+                        <span class="skill-tag">PubNub</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Databases</h3>
+                    <div>
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">MongoDB</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>NextGen Orbit</h3>
+                    <p class="project-tech">Python, Cython, C, JavaScript</p>
+                    <p>Custom blockchain platform with hybrid PoW-PoC consensus mechanism, P2P networking, and smart contract support. Features native cryptocurrency for decentralized AI and cross-chain transactions.</p>
+                    <p>✓ Gas fees & mining rewards</p>
+                    <p>✓ Real-time transaction tracking</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>Blockchain Crowdfunding</h3>
+                    <p class="project-tech">Solidity, Smart Contracts</p>
+                    <p>Decentralized crowdfunding platform ensuring secure and transparent fund management. Enables trustless transactions between project creators and backers.</p>
+                    <p>✓ Smart contract automation</p>
+                    <p>✓ Transparent fund tracking</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>Sign Language Recognition</h3>
+                    <p class="project-tech">HTML, JavaScript, Computer Vision</p>
+                    <p>Web-based tool that captures hand gestures through webcam and translates them into text in real-time, promoting accessibility for deaf and hard-of-hearing community.</p>
+                    <p>✓ Real-time gesture detection</p>
+                    <p>✓ Browser-based, no backend needed</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>SHA256 Cracker</h3>
+                    <p class="project-tech">Python, Multithreading</p>
+                    <p>High-speed password recovery tool using multithreading and GPU acceleration. Features rainbow table for faster hash lookups and supports large wordlists.</p>
+                    <p>✓ GPU-accelerated cracking</p>
+                    <p>✓ Rainbow table support</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>ESP Evil Twin DeAuth</h3>
+                    <p class="project-tech">ESP, Wireless Security</p>
+                    <p>Proof-of-concept for simulating wireless attacks in controlled environments. Produced actionable recommendations to improve SSID hygiene and WIDS signatures.</p>
+                    <p>✓ Ethical security testing</p>
+                    <p>✓ Network vulnerability assessment</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>Sonar Classification</h3>
+                    <p class="project-tech">Python, Scikit-Learn, ML</p>
+                    <p>Machine learning model to classify sonar signals as rocks or mines using logistic regression and advanced ML algorithms with high accuracy.</p>
+                    <p>✓ Data preprocessing pipeline</p>
+                    <p>✓ High accuracy classification</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+        <div class="container">
+            <h2 class="section-title">Certifications</h2>
+            <div class="cert-grid">
+                <div class="cert-item">
+                    <strong>Blockchain Development</strong> - Udemy
+                </div>
+                <div class="cert-item">
+                    <strong>Java Certification</strong> - KGcoding
+                </div>
+                <div class="cert-item">
+                    <strong>Cybersecurity Job Simulation</strong> - Mastercard (Forage)
+                </div>
+                <div class="cert-item">
+                    <strong>Cybersecurity Analyst</strong> - Tata Group (Forage)
+                </div>
+                <div class="cert-item">
+                    <strong>CCNA Cyber Ops</strong> - Cisco (Class Central)
+                </div>
+                <div class="cert-item">
+                    <strong>Complete Linux Mastery</strong> - WSCUBE TECH
+                </div>
+                <div class="cert-item">
+                    <strong>Java Programming</strong> - Crio.Do
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section id="awards">
+        <div class="container">
+            <h2 class="section-title">Honors & Awards</h2>
+            <div class="award-card">
+                <h3>🏆 CodeSprint Winner - 2nd Year Level</h3>
+                <p style="color: #d4d4d4; margin-top: 10px;">Secured 1st place on HackerRank by solving all problems in the shortest time (2:12:39). Demonstrated strong problem-solving and competitive programming skills.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-info">
+                <p style="font-size: 1.2rem; color: #d4d4d4; margin-bottom: 30px;">
+                    I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+                </p>
+                <div class="contact-links">
+                    <a href="mailto:kumaranoop69354@gmail.com" class="contact-link">
+                        <span>📧</span>
+                        <span>Email</span>
+                    </a>
+                    <a href="https://in.linkedin.com/in/anoop8607" class="contact-link" target="_blank">
+                        <span>💼</span>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/seenumehta" class="contact-link" target="_blank">
+                        <span>💻</span>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="tel:+917015893578" class="contact-link">
+                        <span>📱</span>
+                        <span>+91 7015893578</span>
+                    </a>
+                </div>
+                <p style="margin-top: 30px; color: #888;">📍 Delhi, India</p>
+            </div>
+        </div>
+    </section>
+
+    <div style="text-align: center; padding: 40px 20px; color: #888; font-family: 'Montserrat', sans-serif; letter-spacing: 1px;">
+        <p>© 2025 Anoop Kumar. Crafted with Excellence.</p>
+    </div>
+</body>
+</html>
